@@ -112,3 +112,29 @@ if (viewer && viewerLinks.length) {
     resetZoom();
   });
 }
+
+/* Animation d'introduction de NoNa : lecture à l'écran, avec un bouton pause */
+const intro = document.querySelector('[data-intro]');
+const introToggle = document.querySelector('[data-intro-toggle]');
+
+if (intro && introToggle) {
+  let wanted = !reducedMotion.matches;
+  const label = () => { introToggle.textContent = intro.paused ? 'Lire l’animation' : 'Mettre en pause'; };
+  const play = () => intro.play().catch(label);
+
+  introToggle.hidden = false;
+  label();
+  intro.addEventListener('play', label);
+  intro.addEventListener('pause', label);
+  introToggle.addEventListener('click', () => {
+    wanted = intro.paused;
+    if (wanted) play(); else intro.pause();
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && wanted) play();
+      else if (!entry.isIntersecting) intro.pause();
+    }, { threshold: 0.25 }).observe(intro);
+  } else if (wanted) play();
+}

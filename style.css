@@ -1,3 +1,4 @@
+@font-face { font-family: "Archivo Black"; src: url("assets/archivo-black.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
 :root {
   color-scheme: dark;
   --bg: #0b111a;
@@ -15,7 +16,7 @@
   --green: #82c9b5;
   --danger: #ff725f;
   --shadow: 0 32px 90px rgba(0, 0, 0, .34);
-  --display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --body: "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --radius-lg: 32px;
@@ -513,3 +514,72 @@ img,svg { max-width: 100%; }
   .viewer-shell h2 { font-size: 16px; }
   .viewer-actions button { font-size: 11px; }
 }
+
+/* Titres : espacement adapté à la police embarquée */
+.hero h1 { letter-spacing: -.045em; line-height: .9; font-size: clamp(60px, 7.4vw, 112px); }
+.hero h1 em { letter-spacing: -.05em; }
+.section-heading h2,.contact-panel h2,.case-narrative h2,.feature-proof h2,.about-values h2,.next-project a { letter-spacing: -.035em; }
+.project-teaser h3,.index-project h2,.case-hero h1,.page-hero h1,.about-hero h1,.contact-page h1 { letter-spacing: -.04em; }
+.page-hero h1 em,.about-hero h1 em,.contact-page h1 em,.section-heading h2 em { letter-spacing: -.045em; }
+.case-hero h1 { font-size: clamp(56px,7.6vw,116px); line-height: .92; }
+.contact-page h1 { font-size: clamp(44px,5vw,72px); line-height: 1; }
+.contact-panel h2 { font-size: clamp(40px,5.6vw,80px); line-height: 1; }
+.coride-teaser img,.coride-index img,.coride-logo img { border-radius: 28px; }
+main { overflow-x: clip; }
+
+/* NoNa */
+.nona-teaser { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; min-height: 520px; padding-bottom: 0; background: radial-gradient(circle at 82% 30%, #e88a5b 0, transparent 46%), linear-gradient(120deg,#2b1713,#7d3a23 62%,#b4613c); }
+.nona-teaser > div:first-child { padding-bottom: 38px; }
+.nona-teaser b { display: block; max-width: 30ch; margin: 0 0 24px; font-size: 21px; font-weight: 500; line-height: 1.4; }
+.nona-duo { align-self: end; height: 440px; display: flex; justify-content: center; gap: 22px; overflow: hidden; }
+.project-teaser .nona-duo img { width: min(46%,230px); align-self: flex-start; border: 7px solid #150c0a; border-bottom: 0; border-radius: 32px 32px 0 0; filter: none; box-shadow: 0 24px 60px rgba(20,8,4,.45); }
+.project-teaser .nona-duo img:first-child { margin-top: 64px; }
+.nona-index { background: radial-gradient(circle at 50% 42%, #f0b48f 0, #e8d3b8 58%); }
+.nona-index img { border-radius: 28px; box-shadow: 0 24px 60px rgba(120,60,30,.22); }
+.index-project-visual.nona-index img { filter: none; }
+.nona-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 56px 0 26px; background: radial-gradient(circle at 50% 38%, #f0a57c 0, #e2b793 34%, #7d3a23 100%); }
+.nona-phone { display: block; overflow: hidden; border: 8px solid #150c0a; border-radius: 36px; background: #e8d6bc; box-shadow: 0 24px 60px rgba(20,8,4,.35); }
+.nona-phone img,.nona-phone video { width: 100%; height: auto; display: block; }
+.nona-stage .nona-phone { width: min(270px,62%); }
+.intro-toggle { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 999px; background: rgba(21,12,10,.86); color: #fff; font: 800 13px/1 var(--body); cursor: pointer; }
+.intro-toggle:hover { background: #150c0a; }
+.nona-screens { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.nona-screens .nona-phone { border-width: 6px; border-radius: 28px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.nona-screens .nona-phone:hover { transform: translateY(-6px); }
+.nona-screens figcaption { display: grid; gap: 4px; padding: 18px 4px 0; border: 0; font-size: 14px; line-height: 1.45; }
+.nona-screens figcaption strong { color: var(--text); font-size: 16px; }
+
+/* À propos : méthode */
+.about-hero > div > p:not(.section-index) { max-width: 690px; color: var(--muted); font-size: 21px; }
+.about-values > div { margin-top: 24px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; }
+.about-values h2 { margin: 0; font-size: clamp(26px,2.9vw,42px); }
+.page-hero h1 { font-size: clamp(56px,7.4vw,108px); line-height: 1.02; }
+.index-project h2 { font-size: clamp(46px,5vw,74px); }
+.about-values article p { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+
+@media (max-width: 960px) {
+  .nona-teaser { grid-template-columns: 1fr; gap: 0; background: radial-gradient(circle at 74% 92%, #e88a5b 0, transparent 52%), linear-gradient(160deg,#2b1713,#7d3a23 70%,#a4552f); }
+  .nona-duo { height: 380px; }
+  .nona-screens { display: flex; gap: 18px; margin-inline: -14px; padding: 4px 14px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; }
+  .nona-screens li { flex: 0 0 min(62vw,240px); scroll-snap-align: start; }
+  .about-values > div { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(50px,15vw,84px); }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(42px,14vw,52px); letter-spacing: -.04em; }
+  .section-heading h2,.contact-panel h2,.case-narrative h2,.feature-proof h2 { font-size: 34px; line-height: 1.05; letter-spacing: -.03em; }
+  .about-hero > div > p:not(.section-index) { font-size: 18px; }
+  .index-project h2 { font-size: 44px; }
+  .page-hero h1,.about-hero h1,.contact-page h1 { font-size: 40px; letter-spacing: -.035em; line-height: 1.04; }
+  .case-hero h1 { font-size: 46px; letter-spacing: -.04em; }
+  .nona-teaser { padding-bottom: 0; }
+  .nona-teaser > div:first-child { padding-bottom: 26px; }
+  .nona-teaser b { font-size: 18px; }
+  .nona-duo { height: 300px; gap: 14px; }
+  .project-teaser .nona-duo img { width: 47%; border-width: 5px; border-radius: 22px 22px 0 0; }
+  .nona-stage { padding: 30px 0 20px; gap: 16px; }
+}
+@media (min-width: 641px) { .contact-options a { grid-template-columns: 110px minmax(0,1fr) auto; } }
+@media (max-width: 345px) { .project-teaser h3,.index-project h2 { font-size: 33px; } }
