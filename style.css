@@ -502,7 +502,8 @@ img,svg { max-width: 100%; }
   .proof-grid h3 { margin-top: 42px; }
   .next-project { padding-block: 42px 60px; }
   .next-project a { font-size: 36px; }
-  .about-hero { gap: 30px; padding-block: 48px 70px; }
+  .about-hero { gap: 30px; padding-block: 48px 24px; }
+  .about-hero + .expertise { padding-top: 52px; }
   .about-hero figure { border-radius: 28px; }
   .about-values { margin-block: 60px 100px; padding: 30px 22px; }
   .contact-page { min-height: 0; gap: 32px; padding-block: 50px 70px; }
